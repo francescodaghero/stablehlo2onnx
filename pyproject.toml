@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project]
+name = "stablehlo2onnx"
+version = "0.1"
+authors = [
+  { name="Francesco Daghero", email="francescodaghero@gmail.com" },
+]
+description = "A converter from StableHLO to ONNX"
+readme = "README.md"
+license = { file="LICENSE" }
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "numpy",
+  "jax",
+  "onnx-graphsurgeon",
+  "onnxruntime",
+  "onnx<=1.16.1",
+]
+
+
+
+[project.optional-dependencies]
+development = ["black", "pytest", "reuse", "isort"]
+all = ["stablehlo2onnx[development]"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/francescodaghero/stablehlo2onnx"
+Issues = "https://github.com/francescodaghero/stablehlo2onnx/issues"
+
+[tool.isort]
+profile = "black"
